@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 94%;
+    --foreground: 0 0% 7%;
+    --card: 40 33% 94%;
+    --card-foreground: 0 0% 7%;
+    --popover: 40 33% 94%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 0 0% 7%;
+    --primary-foreground: 40 33% 94%;
+    --secondary: 40 20% 88%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 40 20% 88%;
+    --muted-foreground: 0 0% 43%;
+    --accent: 192 76% 54%;
+    --accent-foreground: 0 0% 7%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 15% 80%;
+    --input: 40 15% 80%;
+    --ring: 192 76% 54%;
+    --radius: 0.25rem;
+    
+    --color-bg: #F6F2EA;
+    --color-bg-dark: #111111;
+    --color-accent: #2EC3E5;
+    --color-text: #111111;
+    --color-text-secondary: #6E6E6E;
+    --color-text-light: #F6F2EA;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+  
+  body {
+    @apply bg-[#F6F2EA] text-[#111111] antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.08em] text-[#6E6E6E];
+  }
+  
+  .accent-line-v {
+    @apply w-[2px] bg-[#2EC3E5] origin-top;
+  }
+  
+  .accent-line-h {
+    @apply h-[2px] bg-[#2EC3E5] origin-left;
+  }
+  
+  .square-bullet {
+    @apply w-3 h-3 bg-[#2EC3E5];
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-[#2EC3E5] text-[#111111] font-medium text-sm tracking-wide hover:-translate-y-0.5 hover:scale-[1.01] transition-transform duration-200;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 border border-[#111111] text-[#111111] font-medium text-sm tracking-wide hover:-translate-y-0.5 hover:scale-[1.01] transition-transform duration-200;
+  }
+  
+  .section-pinned {
+    @apply relative w-screen h-screen overflow-hidden;
+  }
+  
+  .grain-overlay {
+    @apply fixed inset-0 pointer-events-none z-[1000] opacity-[0.04];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

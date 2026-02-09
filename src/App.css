@@ -1,0 +1,85 @@
+/* App-specific styles */
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F2EA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2EC3E5;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #25a8c7;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(46, 195, 229, 0.3);
+  color: #111111;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #2EC3E5;
+  outline-offset: 2px;
+}
+
+/* Image loading placeholder */
+img {
+  background: linear-gradient(135deg, #E8E4DC 0%, #F6F2EA 100%);
+}
+
+/* Prevent text selection on interactive elements */
+button,
+a {
+  user-select: none;
+}
+
+/* Smooth transitions for all interactive elements */
+button,
+a,
+input,
+textarea {
+  transition: all 0.2s ease;
+}
+
+/* Form input focus states */
+input:focus,
+textarea:focus {
+  border-color: #2EC3E5;
+  box-shadow: 0 0 0 3px rgba(46, 195, 229, 0.1);
+}
+
+/* Responsive typography adjustments */
+@media (max-width: 768px) {
+  .text-display-1 {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+  
+  .text-display-2 {
+    font-size: clamp(28px, 6vw, 34px);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
